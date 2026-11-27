@@ -2,7 +2,9 @@
 
 Un tema oscuro para la app de escritorio (y la app móvil) de Claude Code: negro profundo con azul eléctrico y morado neón. Detrás de la conversación se mueve una escena animada con nebulosas de neón, un campo de estrellas que parpadea, estrellas fugaces, naves espaciales que cruzan el cielo, un OVNI y una rejilla synthwave que avanza hacia el horizonte. Los paneles quedan esmerilados para que el texto se lea bien.
 
-Es un *mod* de Claude Code: se aplica solo al iniciar cada sesión. Si tienes activado "reducir movimiento" en tu sistema, la escena se queda quieta. La terminal no dibuja temas; se ve en la app de escritorio y en la móvil.
+Es un *mod* de Claude Code: se aplica solo al iniciar cada sesión. La terminal no dibuja temas; se ve en la app de escritorio y en la móvil.
+
+**Ahorro de batería.** En una Mac con el modo de bajo consumo activo, el fondo se queda quieto (las mismas naves, estrellas y rejilla, sin movimiento) para no gastar batería. El tema lo comprueba al abrir la sesión y luego cada 30 segundos con `pmset -g`: si activas o apagas el ahorro, la escena cambia sola en menos de medio minuto. Si tienes activado "reducir movimiento" en tu sistema, la escena también se queda quieta.
 
 ## Instalar
 

@@ -81,7 +81,16 @@ const ufo = `
 <circle cx="24" cy="3" r="2.4" class="ring" fill="#ff4fd8" style="animation-delay:.9s"/>
 <path d="M-14 12 L14 12 L30 70 L-30 70 Z" fill="url(#beam)" class="beam"/>`
 
-export const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">
+// Versión quieta (ahorro de batería): sin animaciones y con las naves y el OVNI
+// fijos en el cielo en vez de en su punto de partida.
+const STILL_CSS = `*{animation:none!important}
+.met,.beam{opacity:0}.spark{opacity:.85}
+.s1{transform:translate(380px,-20px)}
+.s2{transform:translate(1060px,15px) scale(-1,1)}
+.s3{transform:translate(720px,-40px)}
+.ufo{transform:translate(1260px,170px)}`
+
+const build = (still: boolean) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">
 <style>
 .o1{animation:d1 26s ease-in-out infinite alternate}
 .o2{animation:d2 32s ease-in-out infinite alternate}
@@ -119,6 +128,7 @@ export const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 
 .sun{animation:pulse 6s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:.75}50%{opacity:1}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}.met,.spark,.beam{opacity:0}}
+${still ? STILL_CSS : ''}
 </style>
 <defs>
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
@@ -172,3 +182,6 @@ ${meteors}
 </g>
 <line x1="0" y1="${HORIZON}" x2="${W}" y2="${HORIZON}" stroke="#c46bff" stroke-width="2" filter="url(#glow)"/>
 </svg>`
+
+export const SCENE = build(false)
+export const SCENE_STILL = build(true)
